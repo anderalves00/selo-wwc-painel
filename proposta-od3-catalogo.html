@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Catálogo de dados abertos</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f71b3'/%3E%3Crect y='26' width='32' height='6' fill='%23ff8200'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --azul: #0f71b3; --azul-esc: #0b558a; --azul-claro: #e7f1f8;
+  --laranja: #ff8200; --laranja-claro: #fff1e3;
+  --verde: #288827; --verde-claro: #e6f4e6;
+  --vermelho: #b3261e; --vermelho-claro: #fdecea;
+  --texto: #2b2b2b; --texto-suave: #5f6368; --borda: #dde3e8;
+  --fundo: #f3f6f9; --cartao: #ffffff;
+  --raio: 10px; --sombra: 0 1px 3px rgba(15, 40, 70, .08);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fundo); color: var(--texto); font: 15px/1.55 "Open Sans", Arial, sans-serif; }
+a { color: var(--azul); }
+h1, h2, h3 { margin: 0; line-height: 1.25; }
+
+.topo { background: linear-gradient(90deg, var(--azul-esc), var(--azul)); color: #fff; border-bottom: 5px solid var(--laranja); }
+.topo-int { padding: 20px 32px 18px; display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: flex-end; justify-content: space-between; }
+.topo .sobre { font-size: 13px; letter-spacing: .04em; text-transform: uppercase; opacity: .85; font-weight: 600; }
+.topo h1 { font-size: 26px; font-weight: 800; margin-top: 4px; }
+.topo .subtitulo { font-size: 14px; opacity: .9; margin-top: 4px; }
+.topo .voltar { color: #fff; font-weight: 700; font-size: 14px; text-decoration: none; background: rgba(255,255,255,.16); padding: 7px 14px; border-radius: 999px; white-space: nowrap; }
+.topo .voltar:hover { background: rgba(255,255,255,.28); }
+
+main { padding: 24px 32px 48px; display: grid; gap: 22px; max-width: 1200px; margin: 0 auto; }
+.cartao { background: var(--cartao); border: 1px solid var(--borda); border-radius: var(--raio); box-shadow: var(--sombra); padding: 20px 22px; }
+.cartao > h2 { font-size: 19px; color: var(--azul-esc); margin-bottom: 10px; }
+.cartao p { margin: 0 0 10px; }
+.cartao p:last-child { margin-bottom: 0; }
+
+.perguntas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.perg { border: 1px solid var(--borda); border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.perg h3 { font-size: 15.5px; color: var(--azul-esc); }
+.perg .linha { font-size: 13.5px; border-radius: 6px; padding: 7px 10px; }
+.perg .hoje { background: #f7f9fb; }
+.perg .depois { background: var(--laranja-claro); }
+.perg .oficial { font-size: 12.5px; color: var(--texto-suave); border-left: 3px solid var(--azul); padding: 4px 8px; background: var(--azul-claro); border-radius: 0 4px 4px 0; }
+.glossario dt { font-weight: 700; color: var(--azul-esc); margin-top: 10px; }
+.glossario dd { margin: 2px 0 0; font-size: 14px; }
+.selo { display: inline-block; font: 800 11px "Open Sans", sans-serif; letter-spacing: .05em; text-transform: uppercase; padding: 2px 8px; border-radius: 5px; }
+.selo.ok { background: var(--verde-claro); color: var(--verde); }
+.selo.parcial { background: var(--laranja-claro); color: #8a4500; }
+
+.comparar { display: grid; grid-template-columns: 1fr; gap: 18px; align-items: start; }
+.hoje-box { border: 2px solid var(--borda); border-radius: 8px; padding: 14px 16px; background: #fafbfc; font-size: 14px; }
+.hoje-box h3 { font-size: 15px; margin-bottom: 8px; }
+.hoje-box ul { margin: 6px 0 0; padding-left: 18px; }
+
+.exemplo { border: 3px dashed var(--vermelho); border-radius: 8px; overflow: hidden; background: #fff; }
+.exemplo-faixa { background: var(--vermelho); color: #fff; font-weight: 700; font-size: 13.5px; padding: 8px 14px; }
+.exemplo-corpo { padding: 16px 18px; }
+.exemplo-corpo h3 { font-size: 18px; color: var(--azul-esc); margin-bottom: 4px; }
+.exemplo-corpo .intro { font-size: 14px; margin: 0 0 12px; }
+.tabela-rolagem { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; min-width: 760px; }
+th { background: var(--azul-esc); color: #fff; text-align: left; padding: 7px 8px; font-weight: 700; }
+td { padding: 7px 8px; border-bottom: 1px solid var(--borda); vertical-align: top; }
+tr:nth-child(even) td { background: #f6f9fc; }
+tr.falta td { background: var(--vermelho-claro); }
+tr.falta .fmt { color: var(--vermelho); font-weight: 700; }
+td a { font-weight: 700; }
+.indef { color: var(--texto-suave); font-style: italic; }
+.nota-tab { font-size: 12.5px; color: var(--texto-suave); margin: 6px 0 14px; }
+.quadros { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.quadro { padding: 10px 12px; font-size: 13.5px; border-left: 4px solid; border-radius: 4px; }
+.quadro b { display: block; margin-bottom: 2px; }
+.quadro.contato { background: var(--verde-claro); border-color: var(--verde); }
+.quadro.licenca { background: var(--azul-claro); border-color: var(--azul); }
+.quadro.politica { background: var(--laranja-claro); border-color: var(--laranja); }
+
+.mapa { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 0; }
+.mapa td, .mapa th { padding: 8px 10px; }
+.mapa th { background: var(--azul-claro); color: var(--azul-esc); }
+.passos { margin: 0; padding-left: 20px; }
+.passos li { margin-bottom: 6px; }
+.rodape { font-size: 13px; color: var(--texto-suave); text-align: center; padding: 0 32px 28px; }
+
+@media (max-width: 900px) {
+  .topo-int, main { padding-left: 16px; padding-right: 16px; }
+  .perguntas, .comparar, .quadros { grid-template-columns: 1fr; }
+  .mapa { font-size: 13px; }
+}
+.chip { font: inherit; font-size: 13.5px; font-weight: 700; border: 1px solid var(--borda); background: #fff; color: var(--texto); border-radius: 999px; padding: 6px 13px; cursor: pointer; }
+.chip:hover { border-color: var(--azul); }
+.aviso { background: var(--azul-claro); border-left: 5px solid var(--azul); border-radius: 6px; padding: 12px 16px; }
+table.tabinicio th { background: none; color: var(--texto); }
+main > *, .art .texto, .art .expl { min-width: 0; }
+.rolavel { overflow-x: auto; }
+.rolavel > table { min-width: 520px; }
+table.tabinicio { width: 100%; border-collapse: collapse; font-size: 14px; margin: 8px 0 12px; }
+table.tabinicio td, table.tabinicio th { border-top: 1px solid var(--borda); padding: 7px 10px; text-align: left; vertical-align: top; }
+.inicio h3 { font-size: 16px; color: var(--azul-esc); margin: 16px 0 6px; }
+details.cartao > summary { list-style: none; cursor: pointer; }
+details.cartao > summary::-webkit-details-marker { display: none; }
+details.cartao > summary h2 { font-size: 19px; color: var(--azul-esc); margin: 0; }
+details.cartao[open] > summary h2 { margin-bottom: 10px; }
+details.cartao.decreto > summary h2 { margin-bottom: 0; }
+details.cartao > summary h2::before { content: "\25B8"; display: inline-block; width: 1.1em; color: var(--azul); transition: transform .15s; }
+details.cartao[open] > summary h2::before { transform: rotate(90deg); }
+details.cartao > summary:focus-visible { outline: 2px solid var(--azul); outline-offset: 4px; border-radius: 4px; }
+.acoes { margin-left: auto; display: flex; gap: 6px; }
+.acoes.solta { margin: 0 0 -8px; justify-content: flex-end; }
+@media (max-width: 600px) { main { padding: 16px 16px 32px; } .topo-int, .barra-int { padding-left: 16px; padding-right: 16px; } .cartao { padding: 16px; } .art .texto { padding: 12px 14px; } }
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="topo-int">
+    <div>
+      <div class="sobre">Painel WWC · SBC · Critério OD3</div>
+      <h1>Exemplo: a página de Dados Abertos como portal central</h1>
+      <div class="subtitulo">Rascunho de indicação técnica · 22/10/2026 · Para conversa com a equipe que mantém a página</div>
+    </div>
+    <a class="voltar" href="index.html#OD3" onclick="if (history.length === 1) { window.close(); return false; }">← Voltar ao painel (OD3)</a>
+  </div>
+</header>
+
+<main>
+<div class="acoes solta"><button class="chip" type="button" id="abrir-tudo">Expandir tudo</button><button class="chip" type="button" id="fechar-tudo">Recolher tudo</button></div>
+<details class="cartao inicio" open>
+  <summary><h2>O que é esta página</h2></summary>
+  <div class="aviso"><p><b>Exemplo para conversa, não decisão.</b> Esta página mostra como a página de Dados Abertos do Portal da Transparência poderia ficar para atender ao critério OD3 da What Works Cities. A forma final da página é decisão do município.</p></div>
+  <h3>O que é este documento</h3>
+  <p>Não é norma nem minuta: é um <b>exemplo de página</b>. Mostra um bloco novo para a página de Dados Abertos que já existe no Portal da Transparência: um catálogo com uma linha e um link para cada base, contato, licença e o link para a política de dados abertos. Os links do exemplo levam aos dados reais que SBC já publica.</p>
+  <p><b>Para que serve:</b> conversar com a equipe que mantém a página sobre o que mudar. Quase tudo é edição da página e publicação em planilha de dados que já existem; não precisa de ato novo.</p>
+  <h3>Em que normas se apoia</h3>
+  <div class="rolavel"><table class="tabinicio"><thead><tr><th>Norma</th><th>O que pede</th></tr></thead><tbody><tr><td><b>Lei Federal 12.527/2011 (LAI), art. 8º, § 3º</b></td><td>Os sites oficiais devem permitir baixar relatórios em formatos abertos, como planilhas (II), oferecer acesso automatizado em formatos abertos e legíveis por máquina (III), informar os formatos usados (IV), manter os dados atualizados (VI) e indicar como falar com o órgão (VII). O catálogo do exemplo cumpre esses pontos.</td></tr><tr><td><b>Decreto Municipal 18.882/2014</b></td><td>Regulamenta a LAI em SBC; já é citado na página de Dados Abertos de hoje.</td></tr><tr><td><b>Lei Federal 13.709/2018 (LGPD)</b></td><td>Dado aberto não pode identificar pessoas. Por isso as planilhas da consulta do PPA precisam ser revistas antes de entrar no catálogo (último quadro).</td></tr><tr><td><b>Política Municipal de Dados Abertos (minuta OD1 v02, ainda não publicada)</b></td><td>Quando publicada, o portal passa a ter regras próprias (art. 11 da minuta) e o link para a política entra no catálogo.</td></tr></tbody></table></div>
+  <h3>Por que agora</h3>
+  <p>Hoje a página de Dados Abertos é só texto: diz que os dados estão "catalogados", mas não lista nenhuma base nem tem links, e os dados estão espalhados em 17 páginas e sistemas que ela não cita. O OD3 pede os <b>3 subcritérios</b>: SBC já atende o primeiro, e os outros dois dependem de editar a página e de publicar em planilha dados que já existem.</p>
+  <h3>De onde vem cada parte</h3>
+  <p>Nada aqui foi inventado do zero: cada parte adapta um modelo já usado por outra cidade, uma norma ou um recurso recomendado pela WWC; o quadro abaixo diz qual. O que é escolha nossa: a licença CC BY 4.0 é uma sugestão, e a secretaria responsável por base e o e-mail de contato ficam para a equipe definir (último quadro).</p>
+  <div class="rolavel"><table class="tabinicio"><thead><tr><th>Modelo</th><th>Por que conta</th><th>O que veio dele</th><th>Onde está no exemplo</th></tr></thead><tbody><tr><td><b>Corrientes (Argentina), portal de dados abertos</b></td><td>Exemplo dos recursos da WWC no OD3</td><td>Em cada base, a área responsável, a frequência de atualização e a data; contato e links para outros sites; dados de saúde por faixa etária e sexo</td><td>Colunas do catálogo; contato; Perfil por Bairro em planilha</td></tr><tr><td><b>Buenos Aires (Argentina), BA Data</b></td><td>Recurso da WWC no OD3</td><td>Responsável, licença aberta CC BY, frequência e canal de ajuda em cada base</td><td>Licença; contato</td></tr><tr><td><b>Baton Rouge (EUA), portal de dados abertos</b></td><td>Recurso da WWC no OD3</td><td>Uma página central que aponta para os outros sites da cidade</td><td>Catálogo com links também para o GeoPortal e outros sites</td></tr><tr><td><b>Porto Alegre (RS), portal de dados abertos</b></td><td>Recurso da WWC no OD3</td><td>Contato e dicionário de dados por base</td><td>Contato; dicionário de dados (o GeoPortal já tem um)</td></tr><tr><td><b>Creative Commons Atribuição 4.0 (CC BY 4.0)</b></td><td>Licença aberta padrão internacional, a mesma do BA Data</td><td>O texto da licença</td><td>Licença</td></tr><tr><td><b>Inventário do Portal da Transparência (ficha OD3)</b></td><td>Levantamento nosso das 53 páginas do menu do portal, em 22/10/2026</td><td>A lista de bases, com formato, atualização e ano de referência</td><td>Linhas do catálogo</td></tr></tbody></table></div>
+  <h3>Como ler</h3>
+  <p>As três perguntas em azul, no quadro seguinte, são um resumo nosso de cada subcritério; o texto completo, traduzido do inglês, vem logo abaixo de cada uma. No exemplo, as linhas em vermelho são dados que existem, mas ainda não estão em formato aberto.</p>
+</details>
+  <details class="cartao">
+    <summary><h2>O que o OD3 pede, em três perguntas</h2></summary>
+    <p>O critério pede os três subcritérios (3 de 3). Hoje SBC atende o primeiro; o segundo e o terceiro dependem de editar a página e publicar planilhas que já existem.</p>
+    <p style="font-size:14px;background:var(--laranja-claro);border-left:4px solid var(--laranja);padding:8px 12px;border-radius:0 6px 6px 0"><b>Aviso:</b> as três perguntas em azul são um resumo nosso, escrito para facilitar a conversa; não são texto da WWC. O texto completo de cada subcritério, traduzido do original em inglês, está logo abaixo da pergunta, no quadro "Subcritério".</p>
+    <div class="perguntas">
+      <div class="perg">
+        <h3>OD3.1 · Dá para baixar dados em planilha?</h3>
+        <div class="oficial"><b>Subcritério:</b> "Os dados abertos são legíveis por máquina, podem ser baixados e estão disponíveis gratuitamente."</div>
+        <div><span class="selo ok">Já atende</span></div>
+        <div class="linha hoje"><b>Hoje:</b> contratos e obras em CSV, finanças em XLS, várias planilhas em XLSX e mapas em shapefile, sem login.</div>
+        <div class="linha depois"><b>Melhora:</b> licença aberta explícita e patrimônio em planilha, não só PDF.</div>
+      </div>
+      <div class="perg">
+        <h3>OD3.2 · Há dados separados por bairro e por grupo da população?</h3>
+        <div class="oficial"><b>Subcritério:</b> "Quando possível, e preservando a privacidade e o sigilo, os dados abertos são publicados separados por território e por grupos da população."</div>
+        <div><span class="selo parcial">Falta o formato</span></div>
+        <div class="linha hoje"><b>Hoje:</b> o Perfil Socioeconômico por Bairro tem idade, sexo, cor ou raça e vulnerabilidade de cada bairro, mas só em PDF.</div>
+        <div class="linha depois"><b>Proposta:</b> as mesmas tabelas em XLSX ou CSV, com o nome do bairro igual ao do mapa de bairros do GeoPortal.</div>
+      </div>
+      <div class="perg">
+        <h3>OD3.3 · Existe um lugar central que explique e aponte para tudo?</h3>
+        <div class="oficial"><b>Subcritério:</b> "Os dados abertos vêm com o contexto adequado: linguagem clara, informações de contato, políticas e/ou relatórios relacionados e outros documentos. Se algum tipo de dado estiver em outros sites, o portal principal de dados abertos aponta claramente para eles."</div>
+        <div><span class="selo parcial">Lacuna principal</span></div>
+        <div class="linha hoje"><b>Hoje:</b> a página de Dados Abertos é só texto. Diz que os dados estão "catalogados", mas não lista nenhuma base nem tem links.</div>
+        <div class="linha depois"><b>Proposta:</b> catálogo com uma linha e um link por base, contato e licença (exemplo abaixo).</div>
+      </div>
+    </div>
+  </details>
+
+  <details class="cartao">
+    <summary><h2>Hoje e depois</h2></summary>
+    <div class="comparar">
+      <div class="hoje-box">
+        <h3>Hoje: <a href="https://www.saobernardo.sp.gov.br/web/transparencia/dados-abertos" target="_blank" rel="noopener">página de Dados Abertos</a></h3>
+        <ul>
+          <li>texto sobre o que são dados abertos;</li>
+          <li>lista de seis temas (receitas, despesas, patrimônio, contratos, obras, emendas), <b>sem links</b>;</li>
+          <li>base legal e termos de uso informais;</li>
+          <li>sem contato próprio, sem licença, sem descrição das bases;</li>
+          <li>não cita o GeoPortal, o Perfil por Bairro nem as planilhas espalhadas pelo Portal da Transparência.</li>
+        </ul>
+      </div>
+
+      <div class="exemplo" role="figure" aria-label="Exemplo de catálogo">
+        <div class="exemplo-faixa">EXEMPLO: como o bloco novo da página poderia ficar (os links levam aos dados reais)</div>
+        <div class="exemplo-corpo">
+          <h3>Catálogo de dados abertos</h3>
+          <p class="intro">Todos os conjuntos de dados publicados pela Prefeitura, em um só lugar. Clique no nome para abrir.</p>
+          <div class="tabela-rolagem">
+            <table>
+              <thead><tr><th>Conjunto de dados</th><th>Secretaria responsável</th><th>Formato</th><th>Atualização</th><th>Ano de referência dos dados</th></tr></thead>
+              <tbody>
+                <tr><td><a href="https://transparencia.saobernardo.sp.gov.br/contratos" target="_blank" rel="noopener">Contratos e aditamentos</a></td><td class="indef">a definir pela equipe</td><td class="fmt">CSV, Excel, PDF</td><td>Diária</td><td>Por ano (2024 a 2026 conferidos)</td></tr>
+                <tr><td><a href="https://obras.saobernardo.sp.gov.br/transparencia/obras-em-andamento" target="_blank" rel="noopener">Obras em andamento</a></td><td class="indef">a definir pela equipe</td><td class="fmt">CSV, Excel, PDF</td><td>Diária</td><td>Situação atual</td></tr>
+                <tr><td><a href="https://transparencia-fiscal.saobernardo.sp.gov.br/transparencia-fiscal/municipio-sbc/inicio" target="_blank" rel="noopener">Receitas e despesas</a></td><td class="indef">a definir pela equipe</td><td class="fmt">XLS</td><td>Mensal</td><td>2026 (no sistema)</td></tr>
+                <tr><td><a href="https://www.saobernardo.sp.gov.br/web/transparencia/emendas-parlamentares" target="_blank" rel="noopener">Emendas parlamentares</a></td><td class="indef">a definir pela equipe</td><td class="fmt">XLSX</td><td class="indef">a informar</td><td><span class="indef">a informar</span></td></tr>
+                <tr><td><a href="https://www.saobernardo.sp.gov.br/web/transparencia/renuncia-de-receita1" target="_blank" rel="noopener">Renúncia de receita</a></td><td class="indef">a definir pela equipe</td><td class="fmt">XLSX, TXT</td><td>Mensal (2021 a 2025)</td><td>2021 a 2025</td></tr>
+                <tr><td><a href="https://www.saobernardo.sp.gov.br/web/transparencia/receitas-e-destinacao-de-multas-de-transito" target="_blank" rel="noopener">Multas de trânsito: receita e destinação</a></td><td class="indef">a definir pela equipe</td><td class="fmt">XLSX</td><td>Anual (2019 a 2024)</td><td>2019 a 2024</td></tr>
+                <tr><td><a href="https://www.saobernardo.sp.gov.br/web/transparencia/doacoes" target="_blank" rel="noopener">Doações recebidas</a></td><td class="indef">a definir pela equipe</td><td class="fmt">XLSX</td><td class="indef">a informar</td><td>2020 a 2022; demais sem período indicado</td></tr>
+                <tr><td><a href="https://www.saobernardo.sp.gov.br/web/transparencia/planilha-de-obras-de-exercicios-anteriores" target="_blank" rel="noopener">Obras de exercícios anteriores</a></td><td class="indef">a definir pela equipe</td><td class="fmt">XLSX, TXT</td><td>Trimestral desde 2020 (série 2016 a mar/2026)</td><td>2016 a mar/2026</td></tr>
+                <tr><td><a href="https://geo.saobernardo.sp.gov.br/" target="_blank" rel="noopener">Mapas: bairros, zoneamento, equipamentos públicos e mais 10 camadas</a></td><td>Planejamento Urbano (fonte declarada no dicionário)</td><td class="fmt">Shapefile + dicionário XLSX</td><td>Anual ou conforme demanda</td><td>Varia por camada: 2014 a 2026</td></tr>
+                <tr class="falta"><td><a href="https://www.saobernardo.sp.gov.br/web/sbc/perfilsocioeconomicobairros" target="_blank" rel="noopener">Perfil socioeconômico por bairro (idade, sexo, cor ou raça, IPVS)</a></td><td>Planejamento Urbano</td><td class="fmt">Hoje só PDF → publicar em XLSX</td><td>Anual</td><td><b>Edição 2026</b>; dados do Censo 2022 e estimativa 2025; <b>renda: Censo 2010</b></td></tr>
+                <tr class="falta"><td><a href="https://www.saobernardo.sp.gov.br/web/transparencia/patrimonio" target="_blank" rel="noopener">Patrimônio público</a></td><td class="indef">a definir pela equipe</td><td class="fmt">Hoje só PDF → publicar em XLSX</td><td class="indef">a informar</td><td>2023 a mar/2025</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="nota-tab">Linhas em vermelho: o dado existe, mas ainda não está em formato aberto. "Atualização" é a frequência de publicação; "Ano de referência" é o período a que os dados se referem, que pode ser mais antigo que a publicação (no Perfil, a edição é de 2026, mas a renda é do Censo 2010). A lista completa de partida está no inventário da ficha OD3.</p>
+          <div class="quadros">
+            <div class="quadro contato"><b>Fale com a equipe de dados abertos</b>E-mail institucional: <span class="indef">a definir pela equipe</span>. Peça a abertura de uma base nova.</div>
+            <div class="quadro licenca"><b>Licença</b>Os dados podem ser usados livremente, com citação da fonte: Creative Commons Atribuição 4.0 (CC BY 4.0).</div>
+            <div class="quadro politica"><b>Política de dados abertos</b>Link para o decreto, quando publicado (critério OD1).</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <details class="cartao">
+    <summary><h2>O que cada parte do exemplo atende</h2></summary>
+    <div class="tabela-rolagem">
+      <table class="mapa">
+        <thead><tr><th>Parte do exemplo</th><th>Subcritério</th><th>Por quê</th></tr></thead>
+        <tbody>
+          <tr><td>Catálogo com link para cada base, inclusive as de outros sites</td><td>OD3.3</td><td>O critério pede que o portal principal aponte claramente para os dados publicados em sites separados.</td></tr>
+          <tr><td>Secretaria responsável, formato e atualização em cada linha</td><td>OD3.3</td><td>Contextualização: o modelo citado pela WWC (Corrientes, Argentina) mostra em cada base a área responsável, a frequência e a última atualização.</td></tr>
+          <tr><td>Ano de referência dos dados, separado da data de publicação</td><td>OD3.3</td><td>Evita que um dado antigo pareça atual. Exemplo: o Perfil por Bairro é a edição 2026, mas a renda vem do Censo 2010, porque a renda do Censo 2022 não estava disponível na publicação. O IBGE divulgou essa renda em 31/08/2026, nos microdados da amostra: o acesso público vai só até o estado; para chegar perto do bairro, a Prefeitura precisa pedir o acesso controlado (login gov.br e termo de confidencialidade), que desce até as Áreas de Ponderação.</td></tr>
+          <tr><td>Contato da equipe</td><td>OD3.3</td><td>O critério pede "informações de contato".</td></tr>
+          <tr><td>Licença aberta</td><td>OD3.1</td><td>Deixa claro que o dado é gratuito e reutilizável; hoje há só termos informais.</td></tr>
+          <tr><td>Perfil por Bairro em planilha</td><td>OD3.2</td><td>É o dado desagregado por território e por grupo da população que o critério pede, em formato legível por máquina.</td></tr>
+          <tr><td>Link para a política</td><td>OD3.3 (e OD1)</td><td>O critério cita "políticas e/ou relatórios" como contexto.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+
+  <details class="cartao">
+    <summary><h2>Termos usados nesta página</h2></summary>
+    <dl class="glossario">
+      <dt>Legível por máquina</dt><dd>Arquivo que um programa consegue ler e processar sozinho, como uma planilha. Um PDF serve para pessoas lerem, mas não para um programa reaproveitar os números.</dd>
+      <dt>CSV e XLSX</dt><dd>Formatos de planilha. O XLSX é o do Excel; o CSV é um texto simples, com valores separados por vírgula ou ponto e vírgula, que qualquer programa abre.</dd>
+      <dt>Shapefile</dt><dd>Formato de arquivo de mapa. Guarda formas geográficas (limites de bairros, ruas, pontos de escolas e postos) e as informações de cada uma. Abre em programas de mapa, como o QGIS, que é gratuito.</dd>
+      <dt>Dicionário de dados</dt><dd>Documento que explica o que significa cada coluna de uma base, sua data e sua fonte. O GeoPortal já tem um para as camadas de mapa.</dd>
+      <dt>Licença aberta: Creative Commons Atribuição 4.0 (CC BY 4.0)</dt><dd>Licença padrão internacional, gratuita, que diz que qualquer pessoa pode copiar, usar e adaptar os dados, inclusive para fins comerciais, desde que cite a fonte (a Prefeitura). Pôr essa frase na página deixa claro que os dados são livres para reúso.</dd>
+      <dt>Áreas de Ponderação</dt><dd>Divisões do município usadas pelo IBGE na amostra do Censo. São maiores que um setor censitário e não coincidem com os bairros.</dd>
+    </dl>
+  </details>
+
+  <details class="cartao">
+    <summary><h2>O que a equipe precisa definir</h2></summary>
+    <ol class="passos">
+      <li>Qual unidade mantém a página de Dados Abertos e pode editá-la.</li>
+      <li>A secretaria responsável e a frequência de atualização de cada base.</li>
+      <li>O e-mail institucional de contato.</li>
+      <li>Se o Planejamento Urbano pode publicar as tabelas do Perfil por Bairro em planilha.</li>
+      <li>Se todas as planilhas que já estão no portal entram no catálogo. Antes de incluí-las, duas verificações:<ul style="margin-top:4px"><li><b>Consulta pública do PPA 2026–2029:</b> as planilhas com as respostas dos moradores (bancos 08 e 09 da página do PPA) devem ser revistas com quem as publicou, para conferir se não há informação pessoal de quem participou. Dado aberto não pode identificar pessoas.</li><li><b>Planilhas em formato de relatório:</b> algumas, como a de renúncia de receita, foram feitas para impressão, com cabeçalho, títulos e total no fim. Elas funcionam, mas o ideal em dados abertos é uma tabela simples: uma linha por registro e uma coluna por informação, para que qualquer programa leia direto.</li></ul></li>
+      <li>Se o Planejamento Urbano vai pedir ao IBGE o acesso controlado aos microdados do Censo 2022 para atualizar a renda por região (hoje é do Censo 2010).</li>
+    </ol>
+  </details>
+</main>
+
+<div class="rodape">Exemplo preparado para o Painel WWC · SBC. Rascunho de indicação técnica; a forma final da página é decisão do município.</div>
+<script>
+(function () {
+  var quadros = Array.prototype.slice.call(document.querySelectorAll('details.cartao'));
+  function abrirAte(el) { var d = el && el.closest('details'); while (d) { d.open = true; d = d.parentElement.closest('details'); } }
+  function irPara(hash) { var alvo = hash && hash.length > 1 && document.getElementById(decodeURIComponent(hash.slice(1))); if (alvo) { abrirAte(alvo); alvo.scrollIntoView(); } }
+  var a = document.getElementById('abrir-tudo'), f = document.getElementById('fechar-tudo');
+  if (a) a.addEventListener('click', function () { quadros.forEach(function (d) { d.open = true; }); });
+  if (f) f.addEventListener('click', function () { quadros.forEach(function (d) { d.open = false; }); });
+  var antes = [];
+  window.addEventListener('beforeprint', function () { antes = quadros.map(function (d) { return d.open; }); quadros.forEach(function (d) { d.open = true; }); });
+  window.addEventListener('afterprint', function () { quadros.forEach(function (d, i) { d.open = antes[i]; }); });
+  document.querySelectorAll('[data-filtro] button').forEach(function (b) { b.addEventListener('click', function () { var d = document.getElementById('decreto'); if (d) d.open = true; }); });
+  document.querySelectorAll('a[href^="#"]').forEach(function (l) { l.addEventListener('click', function () { var h = l.getAttribute('href'); if (h.length > 1) abrirAte(document.getElementById(h.slice(1))); }); });
+  window.addEventListener('hashchange', function () { irPara(location.hash); });
+  irPara(location.hash);
+})();
+</script>
+</body>
+</html>
